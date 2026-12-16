@@ -68,10 +68,88 @@ abrir el taller en mi monoambiente y empezar a experimentar con materiales, así
 </pre>
 </div>
 
-const URL_PROYECTO = "https://nigmtnablhilwvneslqg.supabase.co";
-const CLAVE = " sb_publishable_Keialrv0alz_4hZW82BcYg_B9J4AmfK";
-  
+<section class="texto" id="comentarios">
+  <pre>dejá lo que quieras, es anónimo ✮ </pre>
+
+  <form id="form-com">
+    <textarea id="mensaje" rows="4" maxlength="1000" required aria-label="tu comentario"></textarea>
+    <input id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit">enviar</button>
+    <p id="aviso" role="status"></p>
+  </form>
+
+  <div id="lista"></div>
+</section>
+
+<style>
+  #comentarios textarea {
+    width: 100%; box-sizing: border-box; padding: 12px;
+    background: rgba(255,255,255,.15); color: inherit; font: inherit;
+    border: 1px solid currentColor;
+  }
+  #comentarios button {
+    margin-top: 10px; padding: 6px 18px; cursor: pointer;
+    background: none; color: inherit; font: inherit;
+    border: 1px solid currentColor;
+  }
+  #web { position: absolute; left: -9999px; } /* trampa para bots */
+  #lista pre { white-space: pre-wrap; margin-top: 40px; }
+</style>
+
+<script>
+(() => {
+  // completá estos dos datos (Supabase > Connect)
+  const URL_PROYECTO = "https://nigmtnablhilwvneslqg.supabase.co";
+  const CLAVE = "sb_publishable_Keialrv0alz_4hZW82BcYg_B9J4AmfK"; // la publishable, NUNCA la secret
+
+  const api = URL_PROYECTO + "/rest/v1/comentarios";
+  const $ = id => document.getElementById(id);
+
+  async function cargar() {
+    try {
+      const r = await fetch(api + "?select=mensaje&order=creado.asc", { headers: { apikey: CLAVE } });
+      if (!r.ok) throw new Error(r.status);
+      for (const c of await r.json()) {
+        const p = document.createElement("pre");
+        p.textContent = c.mensaje; // como texto: nadie puede inyectar código
+        $("lista").append(p);
+      }
+    } catch (e) {
+      $("aviso").textContent = "no se pudieron cargar los comentarios";
+    }
+  }
+
+  $("form-com").addEventListener("submit", async e => {
+    e.preventDefault();
+    const mensaje = $("mensaje").value.trim();
+    if (!mensaje || $("web").value) return;
+    const boton = e.target.querySelector("button");
+    boton.disabled = true;
+    try {
+      const r = await fetch(api, {
+        method: "POST",
+        headers: { apikey: CLAVE, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ mensaje })
+      });
+      if (!r.ok) throw new Error(r.status);
+      e.target.reset();
+      $("aviso").textContent = "gracias ✣ va a aparecer cuando lo apruebe";
+    } catch (err) {
+      $("aviso").textContent = "no se pudo enviar, probá de nuevo";
+    }
+    boton.disabled = false;
+  });
+
+  cargar();
+})();
+</script>
+
   <a href="textos.html" class="volver"> ← atrás ← </a>
+
+  </main>
+</body>
+</html>
+
 
   </main>
 </body>
