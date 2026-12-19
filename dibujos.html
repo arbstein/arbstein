@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dibujos</title>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400&display=swap" rel="stylesheet">
+
+<body>
+<main class="obra-completa dibujos">
+<h3 class="titulo-videos"> .⌯✹ d i b u j o s ✹⌯. </h3>
+</main>
+
+<section class="grilla-obras">
+
+  <img src="d_01.webp" alt="d_01" class="miniatura">
+  <img src="d_02.webp" alt="d_02"class="miniatura" >
+  <img src="d_03.webp" alt="d_03" class="miniatura">
+  <img src="d_04.webp" alt="d_04" class="miniatura">
+  <img src="d_05.webp" alt="d_05" class="miniatura">
+
+  
+  <img src="d_06.webp" alt="d_06" class="miniatura">
+  <img src="d_07.webp" alt="d_07" class="miniatura">
+  <img src="d_08.webp" alt="d_08" class="miniatura">
+  <img src="d_09.webp" alt="d_09" class="miniatura">
+  <img src="d_10.webp" alt="d_10" class="miniatura">
+
+</section>
+<main class="obra-completa dibujos">
+
+ <img src="d_11.webp" alt="d_11" class="imagen-obra">
+
+  <section class="concepto-obra">
+    <p> Dibujos que hice a lo largo de este año. </p>
+  <p> <em> dibujo sobre papel, técnica mixta, medidas variables, 2026 </em> </p>
+
+</section>
+
+
+<div class="lightbox" id="lightbox">
+  <span class="cerrar">×</span>
+  <img id="lightbox-img">
+</div>
+
+</main>
+<script>
+  const images = document.querySelectorAll(".grilla-obras img");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const cerrar = document.querySelector(".cerrar");
+
+  let currentIndex = 0;
+
+  images.forEach((img, index) => {
+    img.addEventListener("click", () => {
+      currentIndex = index;
+      lightboxImg.src = img.src;
+      lightbox.style.display = "flex";
+    });
+  });
+
+  cerrar.addEventListener("click", () => {
+    lightbox.style.display = "none";
+  });
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+      lightbox.style.display = "none";
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.style.display === "flex") {
+      if (e.key === "ArrowRight") {
+        currentIndex = (currentIndex + 1) % images.length;
+        lightboxImg.src = images[currentIndex].src;
+      }
+      if (e.key === "ArrowLeft") {
+        currentIndex =
+          (currentIndex - 1 + images.length) % images.length;
+        lightboxImg.src = images[currentIndex].src;
+      }
+      if (e.key === "Escape") {
+        lightbox.style.display = "none";
+      }
+    }
+  });
+
+let startX = 0;
+let endX = 0;
+
+lightbox.addEventListener("touchstart", (e) => {
+  startX = e.changedTouches[0].screenX;
+});
+
+lightbox.addEventListener("touchend", (e) => {
+  endX = e.changedTouches[0].screenX;
+  handleSwipe();
+});
+
+function handleSwipe() {
+  const diff = startX - endX;
+
+  // swipe izquierda → siguiente
+  if (diff > 50) {
+    currentIndex = (currentIndex + 1) % images.length;
+    lightboxImg.src = images[currentIndex].src;
+  }
+
+  // swipe derecha → anterior
+  if (diff < -50) {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    lightboxImg.src = images[currentIndex].src;
+  }
+}
+</script>
+
+ <a href="obras.html" class="volver"> ← atrás ← </a>
+
+</body>
+</html>
